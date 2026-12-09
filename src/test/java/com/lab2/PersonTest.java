@@ -3,11 +3,19 @@ package com.lab2;
 import com.google.gson.Gson;
 import nl.jqno.equalsverifier.EqualsVerifier;
 import nl.jqno.equalsverifier.Warning;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class PersonTest {
+
+    @BeforeAll
+    static void setUp() {
+        // EqualsVerifier використовує ByteBuddy, а він ще не знає нову версію Java (27),
+        // тому вмикаємо експериментальну підтримку нових версій
+        System.setProperty("net.bytebuddy.experimental", "true");
+    }
 
     @Test
     void equalsContract() {
